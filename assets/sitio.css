@@ -1,0 +1,12 @@
+/* estilos del sitio publico (se cargan despues de los de cada pagina) */
+
+/* Inicio: la torre muestra solo el Dashboard; el menu se ve pero no abre nada */
+#torre .tw-it, #torre .tw-chip, #torre .tw-ask, #torre canvas { cursor: default !important; }
+#torre .tw-it:hover { transform: none; }
+#torre .tw-it:not(.activo):hover { background: transparent; color: rgba(255,255,255,0.78); }
+#torre .tw-chip:hover, #torre .tw-ask:hover { transform: none; }
+#torre .tw-chip:hover { border-color: rgba(255,255,255,0.3); background: transparent; color: rgba(255,255,255,0.85); }
+#torre .tw-ask:hover { background: #fff; }
+/* The Engineering: las ocho posiciones van solo con su nombre */
+#inPos .in-p { padding: 16px 18px 18px; }
+#inPos .in-p b { margin-bottom: 0; }
