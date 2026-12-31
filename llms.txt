@@ -1,0 +1,19 @@
+# OPERANTO
+
+> OPERANTO is a Business Growth Engineering company based in Panama City, Panama, working with companies worldwide. It engineers the systems and the AI that run a company: AI agents, live dashboards (towers), customer and team portals, and automated reports. Metrics. Clarity. Precision. Synchronized. Powered by AI.
+
+OPERANTO builds the system, runs it and stays with the customer. One AI sits at the center, built in four layers on any system, with specialized agents working as one and protection designed in.
+
+## Pages
+
+- [Home](https://www.operantopa.com/): what OPERANTO does and the results so far
+- [The Engineering](https://www.operantopa.com/the-engineering.html): how the AI is structured, in four layers
+- [Company](https://www.operantopa.com/company.html): why OPERANTO exists and who leads it
+- [Contact](https://www.operantopa.com/contact.html): book a strategy session or write to info@operantopa.com
+- [Privacy Policy](https://www.operantopa.com/privacy.html)
+
+## Contact
+
+- Email: info@operantopa.com
+- LinkedIn: https://www.linkedin.com/company/operanto/
+- Instagram: https://www.instagram.com/operantopanama/
