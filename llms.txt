@@ -9,6 +9,8 @@ OPERANTO builds the system, runs it and stays with the customer. One AI sits at 
 - [Home](https://www.operantopa.com/): what OPERANTO does and the results so far
 - [The Engineering](https://www.operantopa.com/the-engineering.html): how the AI is structured, in four layers
 - [Company](https://www.operantopa.com/company.html): why OPERANTO exists and who leads it
+- [Insights](https://www.operantopa.com/insights.html): short reads on AI, operations and growth
+- [What an AI agent does in a finance team](https://www.operantopa.com/insights-ai-agent-finance-team.html): a month-end close, step by step, and where an AI agent fits in it, by Daniel Sutton, Founder & CEO
 - [Contact](https://www.operantopa.com/contact.html): book a strategy session or write to info@operantopa.com
 - [Privacy Policy](https://www.operantopa.com/privacy.html)
 
