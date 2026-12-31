@@ -73,7 +73,7 @@
 @media (hover: none), (max-width: 700px) { .mapa2 .pista { display: none; } }
 
 /* ================= privacy ================= */
-.portada.pv-cab { min-height: 0; height: calc(44px + 33vw * 358 / 1753 + 52px); }
+.portada.pv-cab { min-height: 0; padding: 0; height: calc(44px + 33vw * 358 / 1753 + 52px); }
 .pv { padding: 76px 0 100px; }
 .pv .caja { max-width: 820px; margin: 0 auto; padding: 0 56px; }
 .pv h2 { font-family: "Inter", "Segoe UI", sans-serif; font-weight: 300; font-size: 42px; letter-spacing: -0.6px; color: #0F1E3E; margin: 0 0 10px; }
@@ -103,3 +103,5 @@
   .co-bio b { font-size: 28px; }
   .co-bio span { font-size: 15px; }
 }
+
+.pv p, .pv li, .pv h2, .pv h3 { max-width: none; text-align: left; }
