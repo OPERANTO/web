@@ -1,3 +1,5 @@
+/* la pagina es de fondo claro: que ningun navegador la oscurezca por su cuenta */
+:root { color-scheme: only light; }
 /* estilos del sitio publico (se cargan despues de los de cada pagina) */
 
 /* Inicio: la torre muestra solo el Dashboard; el menu se ve pero no abre nada */
