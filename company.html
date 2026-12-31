@@ -661,7 +661,7 @@
   .co-res .in-r em { margin-bottom: 46px; }
   .co-res .in-r b { font-size: 25px; }
 </style>
-<link rel="stylesheet" href="assets/sitio.css?v=19">
+<link rel="stylesheet" href="assets/sitio.css?v=20">
 </head>
 <body>
 
@@ -726,7 +726,7 @@
     function cuadroI(ahora) {
       requestAnimationFrame(cuadroI); if (!visto) return;
       var r = cv.getBoundingClientRect(); if (!r.width) return;
-      var w = W || r.width, h = H || r.height, k = r.width / w, dp = Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 1.5)) * k, a = Math.round(w * dp), b = Math.round(h * dp);
+      var w = W || r.width, h = H || r.height, k = r.width / w, dp = Math.min(4, (window.__esc ? window.__esc() : Math.max(2, (window.devicePixelRatio || 1) * 1.5))) * k, a = Math.round(w * dp), b = Math.round(h * dp);
       if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; }
       c.setTransform(dp, 0, 0, dp, 0, 0); c.clearRect(0, 0, w, h); pinta(c, ahora / 1000, m, w, h);
     }
@@ -742,10 +742,14 @@
   function sube(Q, u, t, h) { var e = sm((u - 0.23) / 1.12) / 0.7681; return h * (0.978 - 0.88 * Q.b * e) + Q.a * Math.sin(u * 5 + Q.f + t * 0.4) * e; }
   lienzo(hero, 0, 0, function (c, t, m, w, h) {
     var XI = 0, XA = w; function ex(u) { return XI + XA * u; }
-    for (var i = 0; i < ST.length; i++) { var Q = ST[i], p = (t * Q.v + Q.o) % 1.25, cab = p, vida = p > 1 ? 1 - (p - 1) / 0.25 : Math.min(1, p / 0.06), nace = Math.min(1, p / 0.06), k;
-      var cerca = hm.x >= XI && hm.x <= w ? Math.max(0, 1 - Math.abs(sube(Q, (hm.x - XI) / XA, t, h) - hm.y) / 80) : 0;
-      c.strokeStyle = 'rgba(150,190,255,' + (0.07 + 0.2 * cerca).toFixed(3) + ')'; c.lineWidth = 1; c.beginPath(); for (k = 0; k <= 60; k++) { var u0 = k / 60; if (k) c.lineTo(ex(u0), sube(Q, u0, t, h)); else c.moveTo(ex(0), sube(Q, 0, t, h)); } c.stroke();
-      if (cab > 0.01) { var lg = c.createLinearGradient(ex(0), 0, ex(cab), 0); lg.addColorStop(0, 'rgba(190,215,255,0)'); lg.addColorStop(1, 'rgba(210,228,255,' + ((0.6 + 0.4 * cerca) * vida).toFixed(3) + ')'); c.strokeStyle = lg; c.lineWidth = 1.3 + cerca; c.beginPath(); var nk = Math.max(2, Math.round(60 * cab)); for (k = 0; k <= nk; k++) { var u1 = cab * k / nk; if (k) c.lineTo(ex(u1), sube(Q, u1, t, h)); else c.moveTo(ex(0), sube(Q, 0, t, h)); } c.stroke();
+    // fluidez: las lineas de fondo sin raton cerca van todas en un solo trazo, y cada curva usa NS tramos
+    var NS = 28, CE = [], i, k, Q; c.lineWidth = 1; c.strokeStyle = 'rgba(150,190,255,0.070)'; c.beginPath();
+    for (i = 0; i < ST.length; i++) { Q = ST[i]; CE[i] = hm.x >= XI && hm.x <= w ? Math.max(0, 1 - Math.abs(sube(Q, (hm.x - XI) / XA, t, h) - hm.y) / 80) : 0;
+      if (!CE[i]) for (k = 0; k <= NS; k++) { if (k) c.lineTo(ex(k / NS), sube(Q, k / NS, t, h)); else c.moveTo(ex(0), sube(Q, 0, t, h)); } }
+    c.stroke();
+    for (i = 0; i < ST.length; i++) { Q = ST[i]; var p = (t * Q.v + Q.o) % 1.25, cab = p, vida = p > 1 ? 1 - (p - 1) / 0.25 : Math.min(1, p / 0.06), nace = Math.min(1, p / 0.06), cerca = CE[i];
+      if (cerca) { c.strokeStyle = 'rgba(150,190,255,' + (0.07 + 0.2 * cerca).toFixed(3) + ')'; c.lineWidth = 1; c.beginPath(); for (k = 0; k <= NS; k++) { if (k) c.lineTo(ex(k / NS), sube(Q, k / NS, t, h)); else c.moveTo(ex(0), sube(Q, 0, t, h)); } c.stroke(); }
+      if (cab > 0.01) { var lg = c.createLinearGradient(ex(0), 0, ex(cab), 0); lg.addColorStop(0, 'rgba(190,215,255,0)'); lg.addColorStop(1, 'rgba(210,228,255,' + ((0.6 + 0.4 * cerca) * vida).toFixed(3) + ')'); c.strokeStyle = lg; c.lineWidth = 1.3 + cerca; c.beginPath(); var nk = Math.max(2, Math.round(NS * cab)); for (k = 0; k <= nk; k++) { var u1 = cab * k / nk; if (k) c.lineTo(ex(u1), sube(Q, u1, t, h)); else c.moveTo(ex(0), sube(Q, 0, t, h)); } c.stroke();
         c.globalAlpha = nace; c.shadowBlur = 12; c.shadowColor = '#9CC2FF'; c.fillStyle = '#fff'; c.beginPath(); c.arc(ex(cab), sube(Q, cab, t, h), 2.3 + cerca * 1.6, 0, 6.2832); c.fill(); c.shadowBlur = 0; c.globalAlpha = 1; }
     }
   });
@@ -865,7 +869,7 @@
   var antes = 0;
   function cuadroC(ahora) {
     requestAnimationFrame(cuadroC); if (!visto) { antes = ahora; return; }
-    var r = marco.getBoundingClientRect(), w = r.width, h = r.height, dp = Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 1.5)), a = Math.round(w * dp), b = Math.round(h * dp), t = ahora / 1000, dt = Math.min(0.05, (ahora - antes) / 1000), D = 150, i, j; antes = ahora;
+    var r = marco.getBoundingClientRect(), w = r.width, h = r.height, dp = Math.min(4, (window.__esc ? window.__esc() : Math.max(2, (window.devicePixelRatio || 1) * 1.5))), a = Math.round(w * dp), b = Math.round(h * dp), t = ahora / 1000, dt = Math.min(0.05, (ahora - antes) / 1000), D = 150, i, j; antes = ahora;
     if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; }
     x.setTransform(dp, 0, 0, dp, 0, 0); x.clearRect(0, 0, w, h);
     for (i = 0; i < N.length; i++) { var p = N[i]; p.x += p.vx * dt; p.y += p.vy * dt; if (p.x < 0 || p.x > 1) p.vx *= -1; if (p.y < 0 || p.y > 1) p.vy *= -1; p.px = p.x * w; p.py = p.y * h; }
@@ -908,7 +912,7 @@
   // V106: el pie lleva el fondo que antes tenía el cierre: solo estrellas que flotan, sin anillos
   function cuadroP(ahora) {
     requestAnimationFrame(cuadroP); if (!visto) return;
-    var r = marco.getBoundingClientRect(), w = r.width, h = r.height, dp = Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 1.5)), a = Math.round(w * dp), b = Math.round(h * dp), t = ahora / 1000;
+    var r = marco.getBoundingClientRect(), w = r.width, h = r.height, dp = Math.min(4, (window.__esc ? window.__esc() : Math.max(2, (window.devicePixelRatio || 1) * 1.5))), a = Math.round(w * dp), b = Math.round(h * dp), t = ahora / 1000;
     if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; }
     x.setTransform(dp, 0, 0, dp, 0, 0); x.clearRect(0, 0, w, h);
     for (var i = 0; i < P.length; i++) { var p = P[i], px = ((p[0] + t * 0.004 * p[3]) % 1) * w, py = ((p[1] + Math.sin(t * 0.2 + p[4]) * 0.012 + 1) % 1) * h; x.fillStyle = 'rgba(200,220,255,' + (0.18 + 0.5 * p[3] * (0.5 + 0.5 * Math.sin(t * 1.1 + p[4]))).toFixed(3) + ')'; x.beginPath(); x.arc(px, py, p[2], 0, 6.2832); x.fill(); }
@@ -921,6 +925,6 @@
 // V147: copia exacta del logo de arriba en la torre y en el pie
 (function () { var o = document.querySelector('img.marca-grande'); if (!o) return; [].forEach.call(document.querySelectorAll('img.logo-copia'), function (el) { el.src = o.src; }); })();
 </script>
-<script src="assets/sitio.js?v=19"></script>
+<script src="assets/sitio.js?v=20"></script>
 </body>
 </html>

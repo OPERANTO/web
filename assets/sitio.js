@@ -1,4 +1,24 @@
 /* guion comun del sitio: menu de celular y escenas que se deslizan */
+/* fluidez: cada lienzo pregunta aqui su definicion. Se empieza en la mas alta; si el equipo no llega a moverla suave, baja un escalon y se queda ahi */
+(function () {
+  var dpr = window.devicePixelRatio || 1, tope = Math.min(4, Math.max(2, dpr * 1.5)), piso = Math.max(1, dpr * 0.6), esc = tope;
+  var llave = 'opEsc' + location.pathname;
+  try { var g = parseFloat(localStorage.getItem(llave)); if (g >= piso && g <= tope) esc = g; } catch (e) {}
+  window.__esc = function () { return esc; };
+  var ant = 0, lentos = 0, vistos = 0, suma = 0, espera = 30;
+  function mide(t) {
+    requestAnimationFrame(mide);
+    var dt = t - ant; ant = t;
+    if (document.hidden || dt > 250 || dt <= 0) { lentos = vistos = suma = 0; return; }
+    if (espera > 0) { espera--; return; }
+    vistos++; suma += dt; if (dt > 21) lentos++;
+    if (vistos >= 24) {
+      if (lentos >= 12 && esc > piso) { esc = Math.max(piso, esc * (suma / vistos > 33 ? 0.65 : 0.82)); espera = 12; try { localStorage.setItem(llave, esc.toFixed(3)); } catch (e) {} }
+      lentos = vistos = suma = 0;
+    }
+  }
+  requestAnimationFrame(mide);
+})();
 (function () {
   var nav = document.querySelector('header.sitio nav');
   if (nav) {

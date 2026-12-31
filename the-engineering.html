@@ -645,7 +645,7 @@
   .in-r span { position: relative; display: block; font-size: 14px; line-height: 1.55; color: rgba(255,255,255,0.76); }
   .ing.ultimo { padding-bottom: 96px; }
 </style>
-<link rel="stylesheet" href="assets/sitio.css?v=19">
+<link rel="stylesheet" href="assets/sitio.css?v=20">
 </head>
 <body>
 
@@ -716,7 +716,7 @@
     function cuadroI(ahora) {
       requestAnimationFrame(cuadroI); if (!visto) return;
       var r = cv.getBoundingClientRect(); if (!r.width) return;
-      var w = W || r.width, h = H || r.height, k = r.width / w, dp = Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 1.5)) * k, a = Math.round(w * dp), b = Math.round(h * dp);
+      var w = W || r.width, h = H || r.height, k = r.width / w, dp = Math.min(4, (window.__esc ? window.__esc() : Math.max(2, (window.devicePixelRatio || 1) * 1.5))) * k, a = Math.round(w * dp), b = Math.round(h * dp);
       if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; }
       c.setTransform(dp, 0, 0, dp, 0, 0); c.clearRect(0, 0, w, h); pinta(c, ahora / 1000, m, w, h);
     }
@@ -947,7 +947,7 @@
   var antes = 0;
   function cuadroC(ahora) {
     requestAnimationFrame(cuadroC); if (!visto) { antes = ahora; return; }
-    var r = marco.getBoundingClientRect(), w = r.width, h = r.height, dp = Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 1.5)), a = Math.round(w * dp), b = Math.round(h * dp), t = ahora / 1000, dt = Math.min(0.05, (ahora - antes) / 1000), D = 150, i, j; antes = ahora;
+    var r = marco.getBoundingClientRect(), w = r.width, h = r.height, dp = Math.min(4, (window.__esc ? window.__esc() : Math.max(2, (window.devicePixelRatio || 1) * 1.5))), a = Math.round(w * dp), b = Math.round(h * dp), t = ahora / 1000, dt = Math.min(0.05, (ahora - antes) / 1000), D = 150, i, j; antes = ahora;
     if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; }
     x.setTransform(dp, 0, 0, dp, 0, 0); x.clearRect(0, 0, w, h);
     for (i = 0; i < N.length; i++) { var p = N[i]; p.x += p.vx * dt; p.y += p.vy * dt; if (p.x < 0 || p.x > 1) p.vx *= -1; if (p.y < 0 || p.y > 1) p.vy *= -1; p.px = p.x * w; p.py = p.y * h; }
@@ -990,7 +990,7 @@
   // V106: el pie lleva el fondo que antes tenía el cierre: solo estrellas que flotan, sin anillos
   function cuadroP(ahora) {
     requestAnimationFrame(cuadroP); if (!visto) return;
-    var r = marco.getBoundingClientRect(), w = r.width, h = r.height, dp = Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 1.5)), a = Math.round(w * dp), b = Math.round(h * dp), t = ahora / 1000;
+    var r = marco.getBoundingClientRect(), w = r.width, h = r.height, dp = Math.min(4, (window.__esc ? window.__esc() : Math.max(2, (window.devicePixelRatio || 1) * 1.5))), a = Math.round(w * dp), b = Math.round(h * dp), t = ahora / 1000;
     if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; }
     x.setTransform(dp, 0, 0, dp, 0, 0); x.clearRect(0, 0, w, h);
     for (var i = 0; i < P.length; i++) { var p = P[i], px = ((p[0] + t * 0.004 * p[3]) % 1) * w, py = ((p[1] + Math.sin(t * 0.2 + p[4]) * 0.012 + 1) % 1) * h; x.fillStyle = 'rgba(200,220,255,' + (0.18 + 0.5 * p[3] * (0.5 + 0.5 * Math.sin(t * 1.1 + p[4]))).toFixed(3) + ')'; x.beginPath(); x.arc(px, py, p[2], 0, 6.2832); x.fill(); }
@@ -1003,6 +1003,6 @@
 // V147: copia exacta del logo de arriba en la torre y en el pie
 (function () { var o = document.querySelector('img.marca-grande'); if (!o) return; [].forEach.call(document.querySelectorAll('img.logo-copia'), function (el) { el.src = o.src; }); })();
 </script>
-<script src="assets/sitio.js?v=19"></script>
+<script src="assets/sitio.js?v=20"></script>
 </body>
 </html>
