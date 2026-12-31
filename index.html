@@ -16,7 +16,6 @@
 <meta name="theme-color" content="#0F1E3E">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/sitio.css?v=3">
 <style>
   @font-face { font-display: swap; font-family: "Inter"; font-weight: 300; src: local("Inter Light"), url("assets/fonts/Inter-300.ttf"); }
   @font-face { font-display: swap; font-family: "Inter"; font-weight: 400; src: local("Inter"), url("assets/fonts/Inter-400.ttf"); }
@@ -613,6 +612,7 @@
   .pi-redes a svg { width: 22px; height: 22px; }
   .pi-redes a { padding: 10px 7px 10px 10px; }
 </style>
+<link rel="stylesheet" href="assets/sitio.css?v=10">
 </head>
 <body>
 
@@ -993,7 +993,7 @@
       setTimeout(async function () { for (var i = 0; i < nums.length; i++) await cuenta(nums[i]); }, 600);
     }
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { arranca(); o.disconnect(); } }, { threshold: 0.6 }).observe(caja);
+      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { arranca(); o.disconnect(); } }, { threshold: window.innerWidth < 901 ? 0.05 : 0.6 }).observe(caja);
     } else { arranca(); }
   })();
   </script>
@@ -1529,6 +1529,6 @@
 // V147: copia exacta del logo de arriba en la torre y en el pie
 (function () { var o = document.querySelector('img.marca-grande'); if (!o) return; [].forEach.call(document.querySelectorAll('img.logo-copia'), function (el) { el.src = o.src; }); })();
 </script>
-<script src="assets/sitio.js?v=3"></script>
+<script src="assets/sitio.js?v=10"></script>
 </body>
 </html>
