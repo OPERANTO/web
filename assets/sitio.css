@@ -111,3 +111,5 @@ header.sitio nav a { white-space: nowrap; }
 }
 
 .pv p, .pv li, .pv h2, .pv h3 { max-width: none; text-align: left; }
+/* el logo es un enlace a Home; no cambia la maqueta */
+header.sitio a.marca-a { display: contents; cursor: pointer; }
